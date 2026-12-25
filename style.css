@@ -1,0 +1,620 @@
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1120;
+    color: #ffffff;
+    line-height: 1.7;
+}
+
+:root {
+    --background: #0b1120;
+    --card: #151f32;
+    --primary: #8b5cf6;
+    --secondary: #38bdf8;
+    --text: #ffffff;
+    --muted: #a8b3c7;
+}
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+header {
+    width: 100%;
+    background: rgba(11, 17, 32, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #253047;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #d1d5db;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--secondary);
+}
+
+/* =================================
+   3. COMMON HEADINGS
+================================= */
+
+.welcome {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: var(--primary);
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: var(--muted);
+}
+
+/* =================================
+   4. HOME PAGE
+================================= */
+
+.home {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 10%;
+    text-align: center;
+    background:
+        radial-gradient(circle at top right,
+        rgba(139, 92, 246, 0.15),
+        transparent 40%);
+}
+
+.home-content {
+    max-width: 800px;
+    animation: fadeIn 1.2s ease;
+}
+
+.home h2 {
+    color: var(--secondary);
+    font-size: 27px;
+}
+
+.intro {
+    max-width: 650px;
+    margin: 20px auto 30px;
+    font-size: 17px;
+}
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* =================================
+   5. BUTTONS
+================================= */
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: linear-gradient(135deg,
+        var(--primary), #6366f1);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35);
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+}
+
+/* =================================
+   6. ABOUT PAGE
+================================= */
+
+.about {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+        radial-gradient(circle at bottom left,
+        rgba(56, 189, 248, 0.08),
+        transparent 40%);
+}
+
+.about-content {
+    max-width: 850px;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid #293750;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.about-content h2 {
+    color: var(--secondary);
+    margin-bottom: 25px;
+}
+
+.about-content p {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+/* =================================
+   7. SKILLS PAGE
+================================= */
+
+.skills {
+    min-height: 85vh;
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.skills-heading {
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.skills-heading p:last-child {
+    margin-top: 15px;
+}
+
+.skills-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 30px;
+    border: 1px solid #293750;
+    border-radius: 15px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+}
+
+.skill-card h2 {
+    color: var(--secondary);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.skill-card ul {
+    list-style: none;
+}
+
+.skill-card li {
+    padding: 9px 0;
+    color: #d1d5db;
+    border-bottom: 1px solid #293750;
+}
+
+.skill-card li::before {
+    content: "▹ ";
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* =================================
+   8. PROJECT PAGE
+================================= */
+
+.projects-section {
+    min-height: 100vh;
+    padding: 80px 8%;
+    background: #0b1220;
+    color: #ffffff;
+}
+
+/* Heading */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-subtitle {
+    color: #38bdf8;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.section-heading h1 {
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+.section-heading h1 span {
+    color: #8957e5;
+}
+
+.section-description {
+    color: #aab6ca;
+    font-size: 16px;
+}
+
+/* Project cards layout */
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Individual card */
+
+.project-card {
+    background: #151f32;
+    border: 1px solid #2b3850;
+    border-radius: 16px;
+    padding: 30px;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: #8957e5;
+    box-shadow: 0 10px 25px rgba(137, 87, 229, 0.15);
+}
+
+/* Project icon */
+
+.project-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+/* Project title */
+
+.project-card h2 {
+    color: #38bdf8;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* Project description */
+
+.project-card p {
+    color: #aab6ca;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* Technologies */
+
+.project-card h3 {
+    color: #8957e5;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tech-tags span {
+    background: #202d44;
+    color: #38bdf8;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Project status */
+
+.project-status {
+    margin-top: 25px;
+    color: #fbbf24;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.project-status.completed {
+    color: #4ade80;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-section {
+        padding: 60px 6%;
+    }
+
+    .section-heading h1 {
+        font-size: 32px;
+    }
+}
+
+
+
+/* =================================
+   9. CONTACT PAGE
+================================= */
+
+.contact {
+    min-height: 85vh;
+    padding: 70px 8%;
+}
+
+.contact-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.contact-heading p:last-child {
+    margin-top: 15px;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px;
+}
+
+.contact-info,
+.contact-form {
+    background: var(--card);
+    padding: 35px;
+    border: 1px solid #293750;
+    border-radius: 15px;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: var(--secondary);
+    margin-bottom: 20px;
+}
+
+.contact-info > p {
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    margin-top: 22px;
+}
+
+.contact-item h3 {
+    color: var(--primary);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.contact-item a {
+    color: #d1d5db;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--secondary);
+}
+
+/* Contact Form */
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    margin: 12px 0 7px;
+    color: #d1d5db;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 13px;
+    background: #0b1120;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 20px;
+}
+
+/* =================================
+   10. FOOTER
+================================= */
+
+footer {
+    background: #080d19;
+    border-top: 1px solid #253047;
+    text-align: center;
+    padding: 22px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* =================================
+   11. ANIMATIONS
+================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .skills-container,
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .nav-links {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .home {
+        padding: 60px 6%;
+    }
+
+    .home h2 {
+        font-size: 21px;
+    }
+
+    .skills-container,
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content {
+        padding: 25px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 23px;
+    }
+
+}
